@@ -7,23 +7,32 @@
   <link rel="stylesheet" href="/css/style.css">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="icon" href="/imagens/logodapagina.png" type="image/png">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 <body>
   <!-- Navbar -->
   <header class="navbar">
     <div class="logo">
-      <a href="/">
+      <a href="#inicio"> 
         <img src="/imagens/logodocafe.png" alt="Logo NekoCafe">
       </a>
     </div>
+
     <nav>
+      <div class="menu-toggle" id="mobile-menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </div>
+
       <ul class="nav-links">
-        <li><a href="#">Início</a></li>
-        <li><a href="#">Cardápio</a></li>
-        <li><a href="#">Gatinhos</a></li>
-        <li><a href="#">Contato</a></li>
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#cardapio">Cardápio</a></li>
+        <li><a href="#gatinhos">Gatinhos</a></li>
+        <li><a href="#contato">Contato</a></li>
       </ul>
     </nav>
+
     <div class="cart-container">
       <button id="openCart" class="btn cart-btn">Carrinho</button>
     </div>
@@ -31,24 +40,24 @@
 
 <!-- WRAPPER que engloba hero + divisoria -->
 <div class="hero-wrapper">
-  <section class="hero">
+  
+  <section class="hero" id="inicio">
     <div class="hero-content">
       <h1>Bem-vindo ao NekoCafe</h1>
       <p>Um cantinho aconchegante para saborear cafés e conhecer gatinhos adoráveis 🐾</p>
       
-      <a href=".adocao-section" class="btn-explorar">Explorar</a>
+      <a href="#gatinhos" class="btn-explorar">Explorar</a>
     </div>
     
     <img src="/imagens/gatosumemcimadooutro.png" alt="Pilha de gatinhos fofos" class="hero-cat">
   </section>
-</div>
 
-  <!-- Divisória flutuante — fica por cima da hero -->
   <img src="/imagens/divisaoo.png" alt="Divisória NekoCafe" class="divisoria-flutuante">
+
 </div>
 
   <!-- Cardápio -->
-  <section class="menu-section">
+  <section class="menu-section" id="cardapio">
     <h2>Nosso Cardápio</h2>
 
     <div class="carousel-wrapper">
@@ -191,7 +200,10 @@
 
   <!-- Carrinho -->
   <aside class="cart-drawer" id="cartDrawer">
-    <h3>Seu carrinho</h3>
+    <h3>
+    Seu carrinho 
+    <button id="closeCart" class="close-cart">×</button>
+</h3>
     <div id="cartItems"></div>
     <div style="padding:12px 0">
       <strong>Subtotal: R$ <span id="subtotal">0.00</span></strong>
@@ -230,7 +242,7 @@
 </div>
 </section>
 
-<section class="adocao-section">
+<section class="adocao-section" id="gatinhos">
   <h2>Conheça nossos Gatinhos</h2>
   <p>Estes são alguns dos nossos residentes procurando um lar 🧡</p>
 
@@ -427,7 +439,7 @@
 
   <!-- Rodapé -->
   <footer>
-    <p>© 2025 NekoCafe — Feito com amor e patinhas 🐱</p>
+    <p>© 2025 NekoCafe por Giovanna Pereira — Feito com amor e patinhas 🐱</p>
   </footer>
 
   <script src="/js/main.js" defer></script>

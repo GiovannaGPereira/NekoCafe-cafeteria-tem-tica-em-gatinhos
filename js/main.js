@@ -47,6 +47,113 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 
+// === LÓGICA DO CARRINHO ===
+
+// 1. Selecionar os elementos
+const cartDrawer = document.getElementById('cartDrawer');
+const openCartBtn = document.getElementById('openCart');
+const closeCartBtn = document.getElementById('closeCart');
+const cartItemsContainer = document.getElementById('cartItems');
+const subtotalElement = document.getElementById('subtotal');
+const menuItems = document.querySelectorAll('.menu-item'); // Seus produtos
+
+let cart = []; // Array para guardar os itens
+
+// 2. Abrir e Fechar o Carrinho
+openCartBtn.addEventListener('click', () => {
+    cartDrawer.classList.add('open');
+});
+
+closeCartBtn.addEventListener('click', () => {
+    cartDrawer.classList.remove('open');
+});
+
+// 3. Adicionar itens ao clicar no produto
+menuItems.forEach(item => {
+    item.addEventListener('click', () => {
+        // Pegar informações do produto clicado
+        const name = item.querySelector('h3').innerText;
+        const priceText = item.querySelector('.price').innerText;
+        // Transformar "R$ 8,00" em número (8.00)
+        const price = parseFloat(priceText.replace('R$ ', '').replace(',', '.'));
+
+        addToCart(name, price);
+        cartDrawer.classList.add('open'); // Abre o carrinho automaticamente
+    });
+    
+    // Adiciona estilo de cursor para indicar que é clicável
+    item.style.cursor = "pointer";
+});
+
+// Função para adicionar ao array e atualizar a tela
+function addToCart(name, price) {
+    cart.push({ name, price });
+    updateCartDisplay();
+}
+
+// Função para remover item
+function removeFromCart(index) {
+    cart.splice(index, 1); // Remove 1 item na posição index
+    updateCartDisplay();
+}
+
+// Função para atualizar o HTML do carrinho
+function updateCartDisplay() {
+    // Limpa a lista atual
+    cartItemsContainer.innerHTML = '';
+    let total = 0;
+
+    cart.forEach((item, index) => {
+        total += item.price;
+
+        const itemElement = document.createElement('div');
+        itemElement.classList.add('cart-item');
+        itemElement.innerHTML = `
+            <div>${item.name}</div>
+            <div>
+                R$ ${item.price.toFixed(2).replace('.', ',')}
+                <span class="cart-item-remove" onclick="removeFromCart(${index})">×</span>
+            </div>
+        `;
+        cartItemsContainer.appendChild(itemElement);
+    });
+
+    // Atualiza o total
+    subtotalElement.innerText = total.toFixed(2).replace('.', ',');
+}
+
+// === FINALIZAR COMPRA ===
+const checkoutBtn = document.getElementById('checkoutBtn');
+
+checkoutBtn.addEventListener('click', () => {
+    
+    // VERIFICA SE O CARRINHO ESTÁ VAZIO
+    if (cart.length === 0) {
+        Swal.fire({
+            title: 'Ops! 😿',
+            text: 'Seu carrinho está vazio! Adicione gatinhos... digo, cafés!',
+            icon: 'warning',
+            confirmButtonText: 'Ir para o Cardápio',
+            confirmButtonColor: '#A06F53', // Marrom da sua marca
+            background: '#fdfbf7',         // Fundo clarinho
+            color: '#5a4636'               // Texto marrom escuro
+        }).then((result) => {
+            // Se a pessoa clicar no botão, leva ela para as comidas
+            if (result.isConfirmed) {
+                // Fecha a gaveta do carrinho
+                cartDrawer.classList.remove('open');
+                // Rola até o cardápio
+                window.location.href = '#cardapio';
+            }
+        });
+        return;
+    }
+
+    // SE TIVER ITENS, SEGUE O FLUXO NORMAL...
+    localStorage.setItem('nekoCart', JSON.stringify(cart));
+    window.location.href = 'checkout.html';
+});
+
 // --- CÓDIGO DO SLIDER DE GATOS ---
   
   // 1. Capturar os elementos
@@ -102,3 +209,35 @@ document.addEventListener('DOMContentLoaded', () => {
     gatoSlides[currentGatoSlide].classList.add('active');
   });
 
+// === MENU MOBILE ===
+const menuBtn = document.getElementById('mobile-menu');
+const navList = document.querySelector('.nav-links');
+
+// 1. Abrir/Fechar ao clicar no botão (Risquinhos)
+if (menuBtn) {
+    menuBtn.addEventListener('click', () => {
+        navList.classList.toggle('active');
+    });
+}
+
+// 2. Fechar ao clicar em um link (Para ir até a seção)
+document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+        navList.classList.remove('active');
+    });
+});
+
+// 3. NOVO: Fechar ao clicar FORA do menu
+document.addEventListener('click', (event) => {
+    // Verifica se o menu está aberto
+    const isMenuOpen = navList.classList.contains('active');
+    
+    // Verifica se o clique foi DENTRO do menu ou DENTRO do botão
+    const clickedInsideMenu = navList.contains(event.target);
+    const clickedOnButton = menuBtn.contains(event.target);
+
+    // Se estiver aberto E o clique NÃO foi no menu E NEM no botão...
+    if (isMenuOpen && !clickedInsideMenu && !clickedOnButton) {
+        navList.classList.remove('active'); // ...então fecha!
+    }
+});

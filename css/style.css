@@ -1,3 +1,20 @@
+/* RESET TOTAL - VERSÃO "TRAVA DE SEGURANÇA" */
+html, body {
+    width: 100%;
+    max-width: 100vw;       /* <--- Isso impede que passe da largura da tela */
+    overflow-x: hidden;     /* <--- Corta qualquer coisa que teime em vazar */
+    margin: 0;
+    padding: 0;
+    position: relative;
+    background-color: var(--creme-claro);
+}
+
+/* Garante que o Navbar não estoure a tela */
+header.navbar {
+    width: 100%;
+    max-width: 100vw;
+}
+
 :root {
   --creme-claro: #D6BA98;
   --bege: #C4A17E;
@@ -199,22 +216,24 @@ header.navbar {
   }
 }
 
+.hero-wrapper {
+    position: relative; /* <--- OBRIGATÓRIO: É a âncora da divisória */
+    z-index: 5;
+    width: 100%;
+}
 
 .divisoria-flutuante {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  bottom: -22px; /* pode ajustar conforme precisar */
-  width: 110%;
-  max-width: 1400px;
-  height: auto;
-  max-height: 60px;
-  object-fit: contain;
-  object-position: bottom;
-  z-index: 10; /* AQUI está o truque — garante que a divisória fica acima da section */
-  pointer-events: none;
-  display: block;
+    position: absolute;
+    bottom: -28px; /* Cola na parte de baixo do Wrapper */
+    left: 0;
+    width: 100%;
+    height: auto;
+    max-height: 60px; /* Ajuste a altura se achar muito grande */
+    z-index: 10;
+    pointer-events: none;
+    display: block;
 }
+
 /* === CARDÁPIO === */
 .menu-section {
   position: relative;
@@ -367,10 +386,75 @@ header.navbar {
 .carousel-btn.left { left: -1px; }
 .carousel-btn.right { right: -1px; }
 
+/* === CARRINHO (GAVETA LATERAL) === */
+.cart-drawer {
+    position: fixed;        /* Fixa na tela, flutuando por cima de tudo */
+    top: 0;
+    right: -360px;          /* Começa escondido FORA da tela (na direita) */
+    width: 350px;
+    height: 100vh;          /* Altura total da tela */
+    background-color: #fff;
+    box-shadow: -5px 0 15px rgba(0,0,0,0.1); /* Sombra na esquerda */
+    z-index: 1001;          /* Fica acima de tudo (o navbar é 100) */
+    transition: right 0.4s ease; /* Animação suave ao abrir */
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Essa classe será adicionada pelo Javascript quando abrirmos o carrinho */
+.cart-drawer.open {
+    right: 0;               /* Traz a gaveta para dentro da tela */
+}
+
+/* Estilo do conteúdo do carrinho */
+.cart-drawer h3 {
+    margin-bottom: 20px;
+    color: var(--marrom-medio);
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Botão de fechar (X) que vamos adicionar no HTML */
+.close-cart {
+    cursor: pointer;
+    font-size: 1.5rem;
+    color: #888;
+    background: none;
+    border: none;
+}
+
+/* Lista de itens dentro do carrinho */
+#cartItems {
+    flex: 1;                /* Ocupa o espaço disponível */
+    overflow-y: auto;       /* Permite rolar se tiver muitos itens */
+    margin-bottom: 20px;
+}
+
+/* Cada item adicionado ao carrinho */
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #f0f0f0;
+    padding-bottom: 10px;
+    font-size: 0.9rem;
+}
+
+.cart-item-remove {
+    color: red;
+    cursor: pointer;
+    font-weight: bold;
+    margin-left: 10px;
+}
+
 /* === QUEM SOMOS === */
 .quem-somos {
   background-color: #E2CEB1;
-  padding: 80px 5%;
+  padding: 40px 5%;
   text-align: center;
 }
 
@@ -751,4 +835,215 @@ header.navbar {
         width: 100%;
         height: 350px; /* Mapa um pouco menor no celular */
     }
+}
+
+/* =======================================================
+   RESPONSIVIDADE COMPLETA (MOBILE) - VERSÃO AJUSTADA
+   ======================================================= */
+
+/* Oculta o botão do menu no computador */
+.menu-toggle { display: none; }
+
+/* --- INÍCIO DO BLOCO QUE SÓ RODA EM CELULAR --- */
+@media (max-width: 768px) {
+
+    /* 1. AJUSTES GERAIS */
+    section { padding: 60px 5% !important; }
+    h1 { font-size: 1.8rem !important; }
+    h2 { font-size: 1.6rem !important; }
+    p { font-size: 0.95rem !important; }
+
+
+    /* 2. NAVBAR E MENU */
+    header.navbar { padding: 10px 20px; }
+    .logo img { height: 45px; }
+
+    .menu-toggle {
+        display: block;
+        cursor: pointer;
+        z-index: 2001;
+        font-size: 1.5rem;
+    }
+    .menu-toggle .bar {
+        display: block;
+        width: 25px; height: 3px; margin: 5px auto;
+        background-color: var(--texto);
+        transition: 0.3s;
+    }
+
+    .nav-links {
+        position: fixed;
+        top: 0; left: -100%;
+        height: 100vh; width: 80%;
+        background-color: var(--bege);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 5px 0 15px rgba(0,0,0,0.2);
+        transition: 0.4s ease;
+        z-index: 2000;
+        padding-top: 0;
+    }
+    .nav-links.active { left: 0; }
+    .nav-links li { margin: 20px 0; }
+    .nav-links a { font-size: 1.3rem; }
+
+
+    /* 3. HERO (BEM-VINDO + GATOS) */
+    .hero {
+        display: flex;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        align-items: center;
+        /* Aumentei o último valor para 30px (Esquerda) para desgrudar o texto */
+        padding: 120px 5px 40px 30px !important; 
+        text-align: left;
+        gap: 0;
+        min-height: 50vh;
+        overflow: hidden;
+    }
+
+    .hero-content {
+        width: 58%; /* Ajustado para caber sem cortar */
+        flex-shrink: 0;
+        z-index: 10;
+    }
+    
+    .hero-content h1 {
+        font-size: 2.1rem !important; /* Fonte grande */
+        line-height: 1.1;
+        margin-bottom: 10px;
+        text-shadow: 2px 2px 0px rgba(255,255,255,0.5); 
+    }
+
+    .hero-content p {
+        font-size: 1.05rem !important;
+        line-height: 1.3;
+        margin-bottom: 20px;
+        font-weight: 500;
+        color: #4a3b2a;
+    }
+
+    .btn-explorar {
+        padding: 12px 25px;
+        font-size: 0.95rem;
+    }
+
+    .hero-cat {
+        position: relative !important;
+        width: 42%; /* Gato ocupa o resto */
+        height: auto;
+        object-fit: contain;
+        transform: translateX(10px);
+    }
+
+
+    /* 4. DIVISÓRIA (Oculta no mobile) */
+    .divisoria-flutuante { display: none; }
+
+
+    /* 5. CARDÁPIO E FUNDO DE PATINHAS */
+    .menu-section {
+        overflow: hidden; /* Corta o excesso */
+    }
+
+    .menu-section h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        background: rgba(255,255,255,0.8);
+        display: inline-block;
+        border-radius: 10px;
+    }
+
+    /* AQUI ESTÁ A CORREÇÃO DO FUNDO */
+    .menu-section::before {
+        height: 100%;       /* Cobre a seção toda */
+        background-size: 1000px; /* Tamanho ideal para ver as patas repetindo */
+        background-repeat: repeat;
+        background-position: center top;
+    }
+
+    .carousel-wrapper { padding: 0; }
+    .carousel-btn { display: none; }
+
+    .menu-carousel {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding: 20px 20px 40px 20px;
+        gap: 15px;
+    }
+
+    .menu-item {
+        scroll-snap-align: center;
+        min-width: 75vw;
+        margin: 0;
+    }
+
+
+    /* 6. SLIDER DOS GATINHOS */
+    .gato-slider-container { width: 100%; padding: 0 5px; }
+
+    .gato-slider {
+        min-height: 650px;
+        height: auto;
+        background-color: var(--branco);
+        border-radius: 20px;
+        overflow: hidden;
+    }
+
+    .gato-slide.active {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        justify-content: flex-start;
+        padding: 0;
+    }
+
+    .gato-foto {
+        order: -1;
+        width: 100%;
+        height: 280px;
+        flex: none;
+    }
+
+    .gato-foto img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center top;
+        border-radius: 20px 20px 0 0;
+    }
+
+    .gato-info {
+        width: 100%;
+        padding: 20px 20px 60px 20px;
+        text-align: center;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+    
+    .gato-info h3 {
+        justify-content: center;
+        margin-top: 5px;
+    }
+    .gato-avatar { width: 50px; }
+
+    .gato-btn {
+        top: auto; bottom: 15px;
+        width: 40px; height: 40px;
+        font-size: 20px;
+        background-color: var(--marrom-medio);
+        transform: none;
+    }
+    .gato-btn.left { left: 15px; }
+    .gato-btn.right { right: 15px; }
+
+
+    /* 7. CARRINHO E MAPA */
+    .cart-drawer { width: 90%; right: -100%; }
+    .conteudo-localizacao { flex-direction: column; }
+    .mapa-container { width: 100%; height: 300px; }
 }
